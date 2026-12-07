@@ -24,6 +24,30 @@
           "value": "这道题询问有限整数集的和整除积这一性质能否由同一整数底数的连续正整数次幂实现。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the set is the singleton {r}. Repeated powers collapse, including at r = 0 and r = 1, each of which yields a complete singleton. At r = −1 and n ≥ 2 the set is {−1, 1} with sum 0 and product −1, so it fails completeness. A zero sum satisfies completeness exactly when the product is zero. n = 0 would give the empty set with sum 0 and product 1 and is excluded by the displayed range. Negative bases are included.",
+        "correspondence": {
+          "conclusion": "The proposition asks for some r and n for which the resulting finite set is complete in ℤ, meaning its product equals an integer multiplier times its sum.",
+          "correspondence": "The two existential binders directly express existence and 0 < n permits exactly positive natural bounds. Finset.Icc 1 n gives both inclusive endpoints and image counts each distinct integer power once. Integer divisibility asserts product = sum × b. Commutativity gives product = b × sum, preserving both directions even when the sum is zero. The frozen English and Chinese statements each express these conditions.",
+          "definitions": "The same fixed version, §3 Definition 3.1, p. 2: “Let $\\mathcal{A}:=\\{a_{1},a_{2},\\ldots,a_{n}\\}$ be a finite set of integers. Then $\\mathcal{A}$ is said to be complete in $\\mathbb{Z}$ if there exists some $b\\in\\mathbb{Z}$ such that $\\prod\\limits_{i=1}^{n}a_{i}=b\\sum\\limits_{i=1}^{n}a_{i}$.” https://arxiv.org/html/1802.05124v2#S3.Thmtheorem1",
+          "hypotheses": "The literal list begins at r = r^1 and ends at r^n, making n a positive integer in this notation. One fixed r is used throughout. Definition 3.1 applies to a finite set of integers. The question states no sign, nonzero, minimum cardinality or injectivity condition.",
+          "reviewer": "site-review-2Yq_3Bio4ke09_0ZC56hW3GAUityk6bLiMhPxmRTX6U",
+          "scope": "The target is the precise yes-or-no existence proposition in arXiv v2 §5 Question 1, read using §3 Definition 3.1. The journal's natural-number discussion, the subsequent signed-base classification, and the preprint's translation question have distinct scopes.",
+          "source_statement": "Theophilus Agama, Complete Sets, arXiv:1802.05124v2, §5 Question 1, p. 6: “Does there exist complete sets of the form $\\{r,r^{2},r^{3},\\ldots,r^{n}\\}$?” https://arxiv.org/html/1802.05124v2#Thmquestion1"
+        },
+        "dependencies": "The frozen target imports only Mathlib for finite sums and products, integer arithmetic and natural intervals. The target file defines a Finset-valued function and a proposition. The cited TrureTuring theorem is evidence about a separate solution.",
+        "domains": "The base, values, sum, product, and divisor witness are integers. The exponent index and bound are natural numbers, with 1 ≤ i ≤ n and 0 < n.",
+        "evidence": {
+          "audit_sha256": "1c3df7ec29ab3bb114aa894d41dc859da592be31c68946be8247d88809754121",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eea5708aa8149f56524772f6e47024b71a540e7d6856e9b7afed2cbefc8da229"
+        },
+        "nonvacuity": "The admissible pair r = −2, n = 2 gives two distinct members, −2 and 4, with sum 2, product −8 and integer multiplier −4.",
+        "preparer": "site-publication-b23c35c920b585a06cc0902c00d769250252540a",
+        "reviewer": "site-review-2Yq_3Bio4ke09_0ZC56hW3GAUityk6bLiMhPxmRTX6U",
+        "source_sha256": "14c0734a7c19abb7666c7415c6a679fd8039d51198424c6f11919f67693ffc85",
+        "target_digest": "7e928ee42be9b029fdef7075b8c11e57e87e79629722d01d1d6e1ba359eb8ef1"
+      },
       "source": {
         "authors": [
           "Theophilus Agama"
@@ -34,7 +58,7 @@
         "revision": "b23c35c920b585a06cc0902c00d769250252540a",
         "sha256": "14c0734a7c19abb7666c7415c6a679fd8039d51198424c6f11919f67693ffc85"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e928ee42be9b029fdef7075b8c11e57e87e79629722d01d1d6e1ba359eb8ef1"
     }
   }

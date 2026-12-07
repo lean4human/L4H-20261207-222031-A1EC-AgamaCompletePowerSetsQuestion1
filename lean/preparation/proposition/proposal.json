@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist an integer base $r$ and a positive integer $n$",
+      "id": "existence-and-domain",
+      "lean_fragment": "∃ (r : ℤ) (n : ℕ), 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exponents range from 1 through n, inclusive. The image is a finite set, so equal powers occur once.",
+      "id": "finite-power-set",
+      "lean_fragment": "def agamaPowerSet (r : ℤ) (n : ℕ) : Finset ℤ :=\n  (Finset.Icc 1 n).image (fun i => r ^ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite set $A$ is complete in $\\mathbb Z$ if its sum divides its product in $\\mathbb Z$.",
+      "id": "integer-completeness",
+      "lean_fragment": "(∑ a ∈ agamaPowerSet r n, a) ∣ (∏ a ∈ agamaPowerSet r n, a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b23c35c920b585a06cc0902c00d769250252540a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the existence question for arbitrary integer bases and positive natural exponent bounds. It evaluates the sum and product on the set of values.",
+      "credit": "Theophilus Agama posed Question 1 by February 2018 in arXiv:1802.05124v1 and retained it in v2. The 2020 journal version addresses the natural-number fragment in Theorem 3.9. TrureTuring records a subsequent signed-base classification in complete_powerSet_iff at 5946c2135a8058501e3e5253290a7f766ae1443c. Historical priority for that classification is unverified.",
+      "motivation": "Agama asks whether the successive positive powers of one integer can form a finite set whose sum divides its product.",
+      "statement": "Do there exist an integer base $r$ and a positive integer $n$ for which the finite set $A=\\{r,r^2,\\ldots,r^n\\}$ is complete in $\\mathbb Z$? A finite set $A$ is complete in $\\mathbb Z$ if its sum divides its product in $\\mathbb Z$. Each distinct element contributes once to the sum and product.",
+      "title": "Agama’s Question 1 in Complete Sets (existence of a complete set of integer powers)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题保留整数底数与正自然数指数上界的存在量词，并对幂值所成的有限集求和与求积。",
+      "credit": "Theophilus Agama 于 2018 年 2 月的 arXiv:1802.05124v1 提出问题 1，并在 v2 中保留该题。2020 年期刊版 Theorem 3.9 涉及自然数片段。TrureTuring 在固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 的 complete_powerSet_iff 记录后续的整数底数分类。该分类的历史优先权待考。",
+      "motivation": "Agama 询问同一个整数的连续正整数次幂能否构成一个和整除积的有限集。",
+      "statement": "是否存在整数底数 $r$ 和正整数 $n$，使有限集 $A=\\{r,r^2,\\ldots,r^n\\}$ 在 $\\mathbb Z$ 中完备？若 $A$ 的元素之和在 $\\mathbb Z$ 中整除元素之积，则称 $A$ 在 $\\mathbb Z$ 中完备。求和与求积时，每个不同的元素只计一次。",
+      "title": "阿加马《Complete Sets》问题 1：完备的整数幂集合是否存在？"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-222031-A1EC-AgamaCompletePowerSetsQuestion1",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the set is the singleton {r}. Repeated powers collapse, including at r = 0 and r = 1, each of which yields a complete singleton. At r = −1 and n ≥ 2 the set is {−1, 1} with sum 0 and product −1, so it fails completeness. A zero sum satisfies completeness exactly when the product is zero. n = 0 would give the empty set with sum 0 and product 1 and is excluded by the displayed range. Negative bases are included.",
+    "correspondence": {
+      "conclusion": "The proposition asks for some r and n for which the resulting finite set is complete in ℤ, meaning its product equals an integer multiplier times its sum.",
+      "correspondence": "The two existential binders directly express existence and 0 < n permits exactly positive natural bounds. Finset.Icc 1 n gives both inclusive endpoints and image counts each distinct integer power once. Integer divisibility asserts product = sum × b. Commutativity gives product = b × sum, preserving both directions even when the sum is zero. The frozen English and Chinese statements each express these conditions.",
+      "definitions": "The same fixed version, §3 Definition 3.1, p. 2: “Let $\\mathcal{A}:=\\{a_{1},a_{2},\\ldots,a_{n}\\}$ be a finite set of integers. Then $\\mathcal{A}$ is said to be complete in $\\mathbb{Z}$ if there exists some $b\\in\\mathbb{Z}$ such that $\\prod\\limits_{i=1}^{n}a_{i}=b\\sum\\limits_{i=1}^{n}a_{i}$.” https://arxiv.org/html/1802.05124v2#S3.Thmtheorem1",
+      "hypotheses": "The literal list begins at r = r^1 and ends at r^n, making n a positive integer in this notation. One fixed r is used throughout. Definition 3.1 applies to a finite set of integers. The question states no sign, nonzero, minimum cardinality or injectivity condition.",
+      "reviewer": "site-review-2Yq_3Bio4ke09_0ZC56hW3GAUityk6bLiMhPxmRTX6U",
+      "scope": "The target is the precise yes-or-no existence proposition in arXiv v2 §5 Question 1, read using §3 Definition 3.1. The journal's natural-number discussion, the subsequent signed-base classification, and the preprint's translation question have distinct scopes.",
+      "source_statement": "Theophilus Agama, Complete Sets, arXiv:1802.05124v2, §5 Question 1, p. 6: “Does there exist complete sets of the form $\\{r,r^{2},r^{3},\\ldots,r^{n}\\}$?” https://arxiv.org/html/1802.05124v2#Thmquestion1"
+    },
+    "dependencies": "The frozen target imports only Mathlib for finite sums and products, integer arithmetic and natural intervals. The target file defines a Finset-valued function and a proposition. The cited TrureTuring theorem is evidence about a separate solution.",
+    "domains": "The base, values, sum, product, and divisor witness are integers. The exponent index and bound are natural numbers, with 1 ≤ i ≤ n and 0 < n.",
+    "nonvacuity": "The admissible pair r = −2, n = 2 gives two distinct members, −2 and 4, with sum 2, product −8 and integer multiplier −4.",
+    "preparer": "site-publication-b23c35c920b585a06cc0902c00d769250252540a",
+    "reviewer": "site-review-2Yq_3Bio4ke09_0ZC56hW3GAUityk6bLiMhPxmRTX6U",
+    "source_sha256": "14c0734a7c19abb7666c7415c6a679fd8039d51198424c6f11919f67693ffc85",
+    "target_digest": "7e928ee42be9b029fdef7075b8c11e57e87e79629722d01d1d6e1ba359eb8ef1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Theophilus Agama"
+    ],
+    "locator": "Complete Sets, arXiv:1802.05124v2, §5 Question 1 (p. 6) and Definition 3.1 (p. 2).",
+    "path": "README.md",
+    "prior_credit": "Theophilus Agama posed the integer existence question in the 2018 preprint. His 2020 journal Theorem 3.9 treats the natural-number fragment for n > 1. The exclusion for actual sets holds for bases r ≥ 2, and base 1 gives the complete singleton {1}. trureturing at 5946c2135a8058501e3e5253290a7f766ae1443c records and formalizes the full integer classification in complete_powerSet_iff. For n ≥ 1, the complete cases are n = 1, r = 0, r = 1, or (r,n) = (−2,2). The classification supplies the two-element witness {−2,4}.",
+    "revision": "b23c35c920b585a06cc0902c00d769250252540a",
+    "sha256": "14c0734a7c19abb7666c7415c6a679fd8039d51198424c6f11919f67693ffc85"
+  },
+  "source_digest": "14c0734a7c19abb7666c7415c6a679fd8039d51198424c6f11919f67693ffc85",
+  "sources": {
+    "README.md": {
+      "sha256": "14c0734a7c19abb7666c7415c6a679fd8039d51198424c6f11919f67693ffc85"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.Ring.Int.Defs\nimport Mathlib.Order.Interval.Finset.Nat\n\nopen scoped BigOperators\n\n/-- The finite set of the first positive powers of the fixed integer base. -/\ndef agamaPowerSet (r : ℤ) (n : ℕ) : Finset ℤ :=\n  (Finset.Icc 1 n).image (fun i => r ^ i)\n\n/-- Agama, Complete Sets, arXiv:1802.05124v2, §5 Question 1 and Definition 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (r : ℤ) (n : ℕ), 0 < n ∧\n    (∑ a ∈ agamaPowerSet r n, a) ∣ (∏ a ∈ agamaPowerSet r n, a)\n",
+    "state": "preparing",
+    "target_digest": "7e928ee42be9b029fdef7075b8c11e57e87e79629722d01d1d6e1ba359eb8ef1"
+  },
+  "target_id": "proposition"
+}
