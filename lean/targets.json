@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-222031-A1EC-AgamaCompletePowerSetsQuestion1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist an integer base $r$ and a positive integer $n$ for which the finite set $A=\\{r,r^2,\\ldots,r^n\\}$ is complete in $\\mathbb Z$? A finite set $A$ is complete in $\\mathbb Z$ if its sum divides its product in $\\mathbb Z$. Each distinct element contributes once to the sum and product.",
+          "title": "Agama’s Question 1 in Complete Sets (existence of a complete set of integer powers)",
+          "value": "This asks when a geometric family can supply an example of the sum-divides-product property for finite sets of integers."
+        },
+        "zh": {
+          "statement": "是否存在整数底数 $r$ 和正整数 $n$，使有限集 $A=\\{r,r^2,\\ldots,r^n\\}$ 在 $\\mathbb Z$ 中完备？若 $A$ 的元素之和在 $\\mathbb Z$ 中整除元素之积，则称 $A$ 在 $\\mathbb Z$ 中完备。求和与求积时，每个不同的元素只计一次。",
+          "title": "阿加马《Complete Sets》问题 1：完备的整数幂集合是否存在？",
+          "value": "这道题询问有限整数集的和整除积这一性质能否由同一整数底数的连续正整数次幂实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Theophilus Agama"
+        ],
+        "locator": "Complete Sets, arXiv:1802.05124v2, §5 Question 1 (p. 6) and Definition 3.1 (p. 2).",
+        "path": "README.md",
+        "prior_credit": "Theophilus Agama posed the integer existence question in the 2018 preprint. His 2020 journal Theorem 3.9 treats the natural-number fragment for n > 1. The exclusion for actual sets holds for bases r ≥ 2, and base 1 gives the complete singleton {1}. trureturing at 5946c2135a8058501e3e5253290a7f766ae1443c records and formalizes the full integer classification in complete_powerSet_iff. For n ≥ 1, the complete cases are n = 1, r = 0, r = 1, or (r,n) = (−2,2). The classification supplies the two-element witness {−2,4}.",
+        "revision": "b23c35c920b585a06cc0902c00d769250252540a",
+        "sha256": "14c0734a7c19abb7666c7415c6a679fd8039d51198424c6f11919f67693ffc85"
+      },
+      "state": "preparing",
+      "target_digest": "7e928ee42be9b029fdef7075b8c11e57e87e79629722d01d1d6e1ba359eb8ef1"
+    }
+  }
 }
